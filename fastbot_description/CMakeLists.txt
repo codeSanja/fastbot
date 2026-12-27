@@ -24,7 +24,7 @@ if(BUILD_TESTING)
 endif()
 
 install(
-  DIRECTORY models onshape
+  DIRECTORY launch models onshape
   DESTINATION share/${PROJECT_NAME}
 )
 

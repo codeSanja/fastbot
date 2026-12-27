@@ -1,12 +1,19 @@
-<?xml version="1.0" ?>
+<?xml version="1.0"?>
 <robot name="fastbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-	<xacro:arg name="robot_name" default="fastbot"/>
-	<xacro:property name="general_robot_name" value="$(arg robot_name)"/>
+  <xacro:arg name="robot_name" default="fastbot"/>
+  <xacro:property name="robot_name" value="$(arg robot_name)"/>
 
-	<!-- <xacro:include filename="$(find fastbot_description)/models/urdf/materials.xacro" /> -->
-	<xacro:include filename="$(find fastbot_description)/models/urdf/fastbot_body.xacro" />
+  <xacro:include filename="$(find fastbot_description)/models/urdf/fastbot_body.xacro"/>
 
-	<xacro:fastbot_body  robot_name="$(arg robot_name)"/>
+  <link name="${robot_name}_base_link"/>
+
+  <joint name="${robot_name}_chassis_joint" type="fixed">
+    <origin xyz="0.0444 0.0027 0" rpy="0 0 1.5708"/>
+    <parent link="${robot_name}_base_link"/>
+    <child link="${robot_name}_chassis"/>
+  </joint>
+
+  <xacro:fastbot_body robot_name="${robot_name}"/>
 
 </robot>
