@@ -24,7 +24,7 @@ if(BUILD_TESTING)
 endif()
 
 install(
-  DIRECTORY launch models onshape
+  DIRECTORY launch models onshape rviz
   DESTINATION share/${PROJECT_NAME}
 )
 
