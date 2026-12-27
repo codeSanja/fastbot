@@ -3,6 +3,20 @@
 
   <arg name="robot_name" default="fastbot"/>
   <arg name="robot_file" default="fastbot_multi.xacro"/>
+  <arg name="serial_port" default="/dev/arduino_nano"/>
+  <arg name="baud_rate" default="57600"/>
+  <arg name="loop_rate" default="30"/>
+  <arg name="encoder_cpr" default="2550"/>
+  <arg name="wheel_separation" default="0.12"/>
+
+  <include file="$(find-pkg-share serial_motor)/launch/serial_motor.launch.py">
+    <arg name="robot_name" value="$(var robot_name)"/>
+    <arg name="serial_port" value="$(var serial_port)"/>
+    <arg name="baud_rate" value="$(var baud_rate)"/>
+    <arg name="loop_rate" value="$(var loop_rate)"/>
+    <arg name="encoder_cpr" value="$(var encoder_cpr)"/>
+    <arg name="wheel_separation" value="$(var wheel_separation)"/>
+  </include>
 
   <include file="$(find-pkg-share fastbot_description)/launch/robot_state_publisher.launch.py">
     <arg name="robot_name" value="$(var robot_name)"/>
