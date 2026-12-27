@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <robot name="fastbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-	<xacro:arg name="robot_name" default="fastbot_1"/>
+	<xacro:arg name="robot_name" default="fastbot"/>
 	<xacro:property name="general_robot_name" value="$(arg robot_name)"/>
 
 	<!-- <xacro:include filename="$(find fastbot_description)/models/urdf/materials.xacro" /> -->
