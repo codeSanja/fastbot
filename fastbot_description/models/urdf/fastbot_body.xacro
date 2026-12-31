@@ -204,7 +204,7 @@
         </inertial>
         <!-- Part lslidar_n10 -->
         <visual>
-            <origin xyz="-0.074 -0.06 0.11" rpy="-3.14159 5.94511e-32 -8.90522e-65"/>
+            <origin xyz="0.074 0.06 0.11" rpy="-3.14159 0 3.14159"/>
             <geometry>
                 <mesh filename="package://fastbot_description/onshape/assets/lslidar_n10.stl"/>
             </geometry>
@@ -213,7 +213,7 @@
             </material>
         </visual>
         <collision>
-            <origin xyz="-0.074 -0.06 0.11" rpy="-3.14159 5.94511e-32 -8.90522e-65"/>
+            <origin xyz="0.074 0.06 0.11" rpy="-3.14159 0 3.14159"/>
             <geometry>
                 <mesh filename="package://fastbot_description/onshape/assets/lslidar_n10.stl"/>
             </geometry>
@@ -222,7 +222,7 @@
 
     <!-- Joint from fastbot_chassis to lslidar_n10 -->
     <joint name="${robot_name}_lidar" type="fixed">
-        <origin xyz="-0.0166657 0 0.112" rpy="3.14159 1.13983e-46 -3.14159"/>
+        <origin xyz="-0.0166657 0 0.112" rpy="3.14159 0 0"/>
         <parent link="${robot_name}_chassis"/>
         <child link="${robot_name}_lidar"/>
         <axis xyz="0 0 1"/>
