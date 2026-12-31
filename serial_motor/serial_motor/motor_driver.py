@@ -53,8 +53,13 @@ class MotorDriver(Node):
 
     def send_command(self, command):
         with self.mutex:
-            self.conn.write((command + "\r").encode())
-            reply = self.conn.read_until(b"\r").decode().strip()
+            try:
+                self.conn.reset_input_buffer()
+                self.conn.write((command + "\r").encode())
+                reply = self.conn.read_until(b"\r").decode(errors="replace").strip()
+            except serial.SerialException as error:
+                self.get_logger().warning(f"Serial problem: {error}")
+                return ""
         if not reply:
             self.get_logger().warning(f"No answer to command: {command}")
         return reply
@@ -77,9 +82,11 @@ class MotorDriver(Node):
 
     def timer_callback(self):
         words = self.send_command("e").split()
-        if len(words) != 2:
+        try:
+            left, right = (int(word) for word in words)
+        except ValueError:
+            self.get_logger().warning(f"Bad encoder reply: {words}")
             return
-        left, right = int(words[0]), int(words[1])
 
         now = time.time()
         dt = now - self.last_time
