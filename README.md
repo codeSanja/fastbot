@@ -20,9 +20,10 @@ ROS 2 Humble packages that start the FastBot robot: motors, LiDAR, camera and ro
 | `serial_motor` | Motor driver, talks to the Arduino Nano over USB |
 | `serial_motor_msgs` | Messages for the motor driver |
 | `lslidar_driver`, `lslidar_msgs` | LSLiDAR N10 driver |
+| `v4l2_camera` | Raspberry Pi camera driver |
 | `fastbot_description` | Robot model, TF and RViz config |
 
-The camera uses the `v4l2_camera` driver. It is installed with apt and started by `fastbot_bringup`.
+The LiDAR and camera drivers are included in this repository. `v4l2_camera` is version 0.6.2 from https://gitlab.com/boldhearts/ros2_v4l2_camera (Apache License 2.0).
 
 ## 1. Install the dependencies
 
@@ -32,7 +33,8 @@ Run this on the robot. ROS 2 Humble must already be installed.
 sudo apt update
 sudo apt install -y git ros-dev-tools libpcap-dev libpcl-dev python3-serial v4l-utils \
   ros-humble-pcl-conversions ros-humble-diagnostic-updater ros-humble-pluginlib \
-  ros-humble-v4l2-camera ros-humble-image-transport-plugins \
+  ros-humble-ament-cmake-ros ros-humble-camera-info-manager ros-humble-cv-bridge \
+  ros-humble-image-transport ros-humble-image-transport-plugins \
   ros-humble-xacro ros-humble-robot-state-publisher ros-humble-joint-state-publisher \
   ros-humble-teleop-twist-keyboard
 ```
