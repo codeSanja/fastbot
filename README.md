@@ -1,3 +1,7 @@
+## Video
+
+[Watch the FastBot working with ROS 2](https://drive.google.com/file/d/1B-1QhOY8BzTKVd7X3OoXPhBRKlpJJDI4/view?usp=sharing)
+
 # FastBot
 
 ROS 2 Humble packages that start the FastBot robot: motors, LiDAR, camera and robot model.
